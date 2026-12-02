@@ -16,13 +16,13 @@ extension `Pressure Tests` {
 
     @Suite struct `A pressure is a force over an area` {
         @Test func `Its dimension balances`() {
-            #expect(Pressure.dimension == Force.dimension / Area<Space.Physical>.dimension)
+            #expect(Pressure.dimension == Force.dimension / Space::Space.Area<Space.Physical>.dimension)
         }
 
         @Test func `A force over an area, and back`() {
-            let pressure = Force.newtons(6.0) / Area<Space.Physical>.amount(2.0)
+            let pressure = Force.newtons(6.0) / Space::Space.Area<Space.Physical>.amount(2.0)
             #expect(pressure == Pressure.pascals(3.0))
-            #expect(pressure * Area<Space.Physical>.amount(2.0) == Force.newtons(6.0))
+            #expect(pressure * Space::Space.Area<Space.Physical>.amount(2.0) == Force.newtons(6.0))
         }
     }
 }
